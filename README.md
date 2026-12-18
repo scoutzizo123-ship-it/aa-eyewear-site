@@ -51,4 +51,4 @@ All paths in the project are relative, so it works under that sub-address and wi
 
 ## Licence
 
-All rights reserved by AA EYEWEAR / Azdine Ayoube unless you choose another licence. Add a `LICENSE` file if you want to publish under one.
+All rights reserved by AA EYEWEAR / Azdine AA unless you choose another licence. Add a `LICENSE` file if you want to publish under one.
