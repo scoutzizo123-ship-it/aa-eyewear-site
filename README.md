@@ -10,7 +10,7 @@ css/styles.css        All styling
 js/products.js        Product list (names, prices, tags, images)
 js/app.js             Shop logic: filters, bag, WhatsApp order, menu
 assets/images/        Hero and product photos (see the README inside)
-assets/favicon.svg    Browser tab icon (placeholder, replace with your logo)
+assets/icon-*.png      Browser tab and phone home-screen icon (your logo)
 .nojekyll             Tells GitHub Pages to serve files as they are
 ```
 
@@ -48,7 +48,6 @@ All paths in the project are relative, so it works under that sub-address and wi
 
 - Replace the placeholder photos with your real ones.
 - Add a link-preview image: uncomment and fill in the `og:image` line in the `<head>` of `index.html` using your full site address.
-- Replace `assets/favicon.svg` with your logo if you want.
 
 ## Licence
 
