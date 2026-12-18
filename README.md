@@ -28,6 +28,8 @@ Then open http://localhost:8000. (Opening `index.html` by double-click also work
 
 **Products and prices** — edit `js/products.js`. Each product has a name, price, tag (`black`, `metal`, `clear`) and image path.
 
+**Delivery fees** — change the `DELIVERY` list at the top of `js/app.js` (Marrakech is free, outside Marrakech is 25 DH), and the text in the black bar at the top of `index.html`.
+
 **WhatsApp number** — change `WHATSAPP_NUMBER` at the top of `js/app.js`, and the Contact and no-JavaScript links in `index.html` (search for `wa.me`). Use the international format without `+`, for example `212656405188`.
 
 **Photos** — put your own images in `assets/images/` using the exact filenames listed in `assets/images/README.md`. No code changes are needed.

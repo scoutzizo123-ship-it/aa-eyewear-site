@@ -7,11 +7,18 @@
 
   const WHATSAPP_NUMBER = '212656405188';
   const STORAGE_KEY = 'aa-eyewear-bag-v1';
+  const DELIVERY_KEY = 'aa-eyewear-delivery-v1';
+  // Delivery options: free inside Marrakech, a flat fee elsewhere in Morocco.
+  const DELIVERY = {
+    marrakech: { label: 'Marrakech', fee: 0 },
+    outside:   { label: 'Outside Marrakech', fee: 25 }
+  };
 
   /* ---------- State ---------- */
 
   let bag = [];          // product objects, in the order they were added (duplicates allowed)
   let activeFilter = 'all';
+  let delivery = 'marrakech'; // key of DELIVERY
   let lastTrigger = null; // the element that opened the bag, so focus can return to it
 
   /* ---------- Helpers ---------- */
@@ -53,6 +60,18 @@
     }
   };
 
+  const deliveryStorage = {
+    load() {
+      try {
+        const v = window.localStorage.getItem(DELIVERY_KEY);
+        return DELIVERY[v] ? v : 'marrakech';
+      } catch (err) { return 'marrakech'; }
+    },
+    save(v) {
+      try { window.localStorage.setItem(DELIVERY_KEY, v); } catch (err) { /* ignore */ }
+    }
+  };
+
   /* ---------- Rendering ---------- */
 
   function visibleProducts() {
@@ -68,8 +87,12 @@
   }
 
   function renderBag() {
-    const total = bag.reduce((sum, p) => sum + p.price, 0);
+    const subtotal = bag.reduce((sum, p) => sum + p.price, 0);
+    const fee = bag.length ? DELIVERY[delivery].fee : 0; // no delivery fee on an empty bag
+    const total = subtotal + fee;
     const items = byId('items');
+    const radio = drawer.querySelector('input[name="delivery"][value="' + delivery + '"]');
+    if (radio) radio.checked = true;
 
     byId('count').textContent = bag.length;
     byId('count2').textContent = bag.length;
@@ -83,6 +106,7 @@
 
     const message = 'Hello AA EYEWEAR — I would like to order: '
       + bag.map(p => p.name + ' (' + formatPrice(p.price) + ')').join(', ')
+      + ' — Delivery: ' + DELIVERY[delivery].label + ' (' + (DELIVERY[delivery].fee ? formatPrice(DELIVERY[delivery].fee) : 'free') + ')'
       + ' — Total ' + formatPrice(total);
     byId('order').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
   }
@@ -142,7 +166,7 @@
 
   // Keep Tab / Shift+Tab inside the open drawer
   function trapFocus(event) {
-    const focusable = [...drawer.querySelectorAll('a[href], button:not([disabled])')];
+    const focusable = [...drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')];
     if (!focusable.length) { event.preventDefault(); return; }
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
@@ -194,6 +218,14 @@
   /* ---------- Events ---------- */
 
   function bindEvents() {
+    drawer.addEventListener('change', event => {
+      const input = event.target.closest('input[name="delivery"]');
+      if (!input || !DELIVERY[input.value]) return;
+      delivery = input.value;
+      deliveryStorage.save(delivery);
+      renderBag();
+      announce('bag-status', 'Delivery: ' + DELIVERY[delivery].label + '. Total ' + byId('total').textContent);
+    });
     // Filter buttons
     byId('shop').querySelector('.filters').addEventListener('click', event => {
       const button = event.target.closest('button[data-filter]');
@@ -248,8 +280,9 @@
 
     // Keep the bag in sync when it changes in another tab or window
     window.addEventListener('storage', event => {
-      if (event.key === STORAGE_KEY || event.key === null) {
+      if (event.key === STORAGE_KEY || event.key === DELIVERY_KEY || event.key === null) {
         bag = bagStorage.load();
+        delivery = deliveryStorage.load();
         renderBag();
         // If the focused button was re-rendered away, keep focus inside the open drawer
         if (isCartOpen() && !drawer.contains(document.activeElement)) closeButton.focus();
@@ -321,6 +354,7 @@
   /* ---------- Start ---------- */
 
   bag = bagStorage.load();
+  delivery = deliveryStorage.load();
   renderGrid();
   renderBag();
   renderYear();
