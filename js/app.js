@@ -257,6 +257,67 @@
     });
   }
 
+  /* ---------- Hero slideshow ---------- */
+  // Photos rotate every few seconds. Add or remove files in HERO_SLIDES to change them.
+  // Respects "reduce motion" (stays on the first photo) and has a Pause button.
+
+  var HERO_SLIDES = [
+    "assets/images/hero.webp",
+    "assets/images/hero-2.webp",
+    "assets/images/hero-3.webp",
+    "assets/images/hero-4.webp"
+  ];
+  var HERO_DELAY = 4500;
+
+  function initHeroSlides() {
+    var box = document.querySelector(".hero-img");
+    if (!box || HERO_SLIDES.length < 2) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+
+    var wrap = document.createElement("div");
+    wrap.className = "hero-slides";
+    wrap.setAttribute("aria-hidden", "true");
+    var slides = HERO_SLIDES.map(function (src, i) {
+      var d = document.createElement("div");
+      d.className = "hero-slide" + (i === 0 ? " on" : "");
+      d.style.backgroundImage = 'url("' + src + '")';
+      wrap.appendChild(d);
+      return d;
+    });
+    var pause = document.createElement("button");
+    pause.type = "button";
+    pause.className = "hero-pause";
+    pause.setAttribute("aria-pressed", "false");
+    pause.setAttribute("aria-label", "Pause slideshow");
+    pause.textContent = "Pause";
+    box.appendChild(wrap);
+    box.appendChild(pause);
+
+    var index = 0, timer = null, userPaused = false;
+    function show(n) {
+      slides[index].classList.remove("on");
+      index = n;
+      slides[index].classList.add("on");
+    }
+    function start() { stop(); timer = setInterval(function () { show((index + 1) % slides.length); }, HERO_DELAY); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function refresh() { if (userPaused || document.hidden) stop(); else start(); }
+
+    pause.addEventListener("click", function () {
+      userPaused = !userPaused;
+      pause.setAttribute("aria-pressed", String(userPaused));
+      pause.setAttribute("aria-label", userPaused ? "Play slideshow" : "Pause slideshow");
+      pause.textContent = userPaused ? "Play" : "Pause";
+      refresh();
+    });
+    document.addEventListener("visibilitychange", refresh);
+
+    // Load the other photos once the page is ready, so they never slow the first view
+    function preload() { HERO_SLIDES.slice(1).forEach(function (src) { new Image().src = src; }); start(); }
+    if (document.readyState === "complete") preload(); else window.addEventListener("load", preload);
+  }
+
   /* ---------- Start ---------- */
 
   bag = bagStorage.load();
@@ -264,4 +325,5 @@
   renderBag();
   renderYear();
   bindEvents();
+  initHeroSlides();
 })();
