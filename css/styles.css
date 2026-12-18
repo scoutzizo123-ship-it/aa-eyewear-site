@@ -135,6 +135,9 @@ main:focus { outline: none; }
   margin-top: 24px;
 }
 
+/* Contact button: dark so it stands out on the light section */
+#contact .button { background: var(--ink); color: #fff; }
+
 /* Sections */
 .section { padding: 92px 0; }
 .section-head {
