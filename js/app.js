@@ -351,6 +351,32 @@
     if (document.readyState === "complete") preload(); else window.addEventListener("load", preload);
   }
 
+  /* ---------- Brand film: plays by itself (silent) while on screen ---------- */
+  function initFilm() {
+    var video = document.querySelector('.film video');
+    if (!video || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    video.muted = true;
+    var userPaused = false;
+    video.addEventListener('pause', function () { if (video.dataset.auto !== '1' && !video.ended) userPaused = true; });
+    video.addEventListener('play', function () { if (video.dataset.auto !== '1') userPaused = false; });
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          if (userPaused) return;
+          video.dataset.auto = '1';
+          var p = video.play();
+          if (p && p.then) p.then(function () { video.dataset.auto = ''; }, function () { video.dataset.auto = ''; });
+          else video.dataset.auto = '';
+        } else {
+          video.dataset.auto = '1';
+          video.pause();
+          setTimeout(function () { video.dataset.auto = ''; }, 0);
+        }
+      });
+    }, { threshold: 0.4 }).observe(video);
+  }
+
   /* ---------- Start ---------- */
 
   bag = bagStorage.load();
@@ -360,4 +386,5 @@
   renderYear();
   bindEvents();
   initHeroSlides();
+  initFilm();
 })();
