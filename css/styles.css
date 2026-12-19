@@ -87,13 +87,51 @@ main:focus { outline: none; }
   text-transform: uppercase;
 }
 
+/* Elegant serif for the name and section titles (system fonts, nothing to download) */
+:root { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+.brand, .section h2, .about h2, .drawer h2 { font-family: var(--serif); }
+.brand { font-weight: 600; letter-spacing: .16em; }
+.section h2, .about h2 { font-weight: 500; letter-spacing: -.02em; }
+
+/* Footer logo with a soft glow, like the end of the brand video */
+.footer-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #fff3, 0 0 28px #ffe9c459, 0 0 70px #ffe9c426;
+}
+
 /* Hero */
 .hero {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 590px;
   background: var(--ink);
   color: #fff;
+}
+.hero::after {
+  /* a thin streak of light that crosses the hero once when the page opens */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 38%;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #fff 50%, transparent);
+  box-shadow: 0 0 22px 4px #ffffff80;
+  opacity: 0;
+  transform: translateX(-110%);
+  animation: streak 2.2s ease-out .4s 1 forwards;
+}
+@keyframes streak {
+  0% { opacity: 0; transform: translateX(-110%); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(110%); }
 }
 .hero-copy {
   padding: 70px 8%;
@@ -331,6 +369,7 @@ main:focus { outline: none; }
   html { scroll-behavior: auto; }
   .photo img { transition: none; }
   .hero-slide { transition: none; }
+  .hero::after { display: none; }
 }
 
 /* Mobile */
