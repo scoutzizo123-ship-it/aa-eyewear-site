@@ -351,30 +351,29 @@
     if (document.readyState === "complete") preload(); else window.addEventListener("load", preload);
   }
 
-  /* ---------- Brand film: plays by itself (silent) while on screen ---------- */
+  /* ---------- Logo animation: plays by itself (silent) while on screen ---------- */
+  // The video has no player controls. An invisible button over it pauses/resumes it.
   function initFilm() {
     var video = document.querySelector('.film video');
-    if (!video || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var toggle = document.querySelector('.film-toggle');
+    if (!video || !toggle || !('IntersectionObserver' in window)) return;
     video.muted = true;
-    var userPaused = false;
-    video.addEventListener('pause', function () { if (video.dataset.auto !== '1' && !video.ended) userPaused = true; });
-    video.addEventListener('play', function () { if (video.dataset.auto !== '1') userPaused = false; });
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var userPaused = reduce; // with "reduce motion" it stays on the still picture until tapped
+    var visible = false;
+
+    function sync() {
+      if (visible && !userPaused && !document.hidden) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+      else video.pause();
+      toggle.setAttribute('aria-pressed', String(userPaused));
+      toggle.setAttribute('aria-label', userPaused ? 'Play animation' : 'Pause animation');
+    }
+    toggle.addEventListener('click', function () { userPaused = !userPaused; sync(); });
+    document.addEventListener('visibilitychange', sync);
     new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          if (userPaused) return;
-          video.dataset.auto = '1';
-          var p = video.play();
-          if (p && p.then) p.then(function () { video.dataset.auto = ''; }, function () { video.dataset.auto = ''; });
-          else video.dataset.auto = '';
-        } else {
-          video.dataset.auto = '1';
-          video.pause();
-          setTimeout(function () { video.dataset.auto = ''; }, 0);
-        }
-      });
-    }, { threshold: 0.4 }).observe(video);
+      visible = entries[entries.length - 1].isIntersecting;
+      sync();
+    }, { threshold: 0.35 }).observe(video);
   }
 
   /* ---------- Start ---------- */
