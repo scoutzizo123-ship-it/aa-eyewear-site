@@ -9,6 +9,7 @@ index.html            Page structure
 css/styles.css        All styling
 js/products.js        Product list (names, prices, tags, images)
 js/app.js             Shop logic: filters, bag, WhatsApp order, menu
+js/chat.js            Help chat ("Ask us")
 assets/images/        Hero and product photos (see the README inside)
 assets/icon-*.png      Browser tab and phone home-screen icon (your logo)
 .nojekyll             Tells GitHub Pages to serve files as they are
@@ -29,6 +30,8 @@ Then open http://localhost:8000. (Opening `index.html` by double-click also work
 **Products and prices** — edit `js/products.js`. Each product has a name, price, tag (`black`, `metal`, `clear`) and image path.
 
 **Delivery fees** — change the `DELIVERY` list at the top of `js/app.js` (Marrakech is free, outside Marrakech is 25 DH), and the text in the black bar at the top of `index.html`.
+
+**Help chat ("Ask us")** — a simple question-and-answer assistant in `js/chat.js` (English, French, Arabic). It has no AI service and no server. Edit the texts in `ANSWERS`, and add new questions in `INTENTS`. Keep the prices and delivery fees at the top of that file in sync with the shop. Anything it cannot answer is sent to WhatsApp.
 
 **WhatsApp number** — change `WHATSAPP_NUMBER` at the top of `js/app.js`, and the Contact and no-JavaScript links in `index.html` (search for `wa.me`). Use the international format without `+`, for example `212656405188`.
 

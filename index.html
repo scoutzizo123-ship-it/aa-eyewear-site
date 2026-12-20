@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/products.js" defer></script>
 <script src="js/app.js" defer></script>
+<script src="js/chat.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to main content</a>
@@ -36,6 +37,8 @@
 </main>
 <footer class="footer"><div class="wrap footer-grid"><div><img class="footer-logo" src="assets/icon-192.png" alt="" width="64" height="64"><strong class="brand">AA EYEWEAR</strong><p><small>Based in Marrakech, Morocco.<br>Modern eyewear. Timeless confidence.</small></p></div><div><small>WhatsApp<br>+212 656 405 188</small></div><div><small>Instagram<br>@aa__lens</small></div></div><div class="wrap footer-bottom"><span>© <span id="year">2024</span> AA EYEWEAR / AZDINE AA</span><span>MADE TO BE SEEN</span></div></footer>
 <button type="button" class="cart" data-action="toggle-cart" aria-haspopup="dialog">Bag · <span id="count2">0</span></button>
+<button type="button" class="chat-open" id="chat-open" aria-expanded="false" aria-controls="chat">Ask us</button>
+<div class="chat" id="chat" role="dialog" aria-label="Ask AA EYEWEAR" hidden><div class="chat-head"><strong>Ask AA EYEWEAR</strong><small>Automated assistant</small><button type="button" class="chat-close" aria-label="Close chat">×</button></div><div class="chat-log" role="log" aria-live="polite"></div><div class="chat-chips"></div><form class="chat-form"><label class="sr-only" for="chat-input">Your question</label><input class="chat-input" id="chat-input" type="text" autocomplete="off" placeholder="Type your question…" maxlength="200"><button type="submit" class="chat-send">Send</button></form></div>
 <div class="panel" id="panel"><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="bag-title"><div class="drawer-head"><h2 id="bag-title">Your bag</h2><button type="button" class="close" data-action="toggle-cart" aria-label="Close bag">×</button></div><div id="items"></div><fieldset class="delivery"><legend>Delivery</legend><label><input type="radio" name="delivery" value="marrakech" checked><span>Marrakech</span><em>Free</em></label><label><input type="radio" name="delivery" value="outside"><span>Outside Marrakech</span><em>25 DH</em></label></fieldset><div class="total"><span>Total</span><strong id="total">0 DH</strong></div><a class="wa" id="order" target="_blank" rel="noopener noreferrer" href="#" aria-label="Order via WhatsApp (opens in a new tab)">Order via WhatsApp</a><p class="sr-only" id="bag-status" role="status"></p></div></div>
 </body>
 </html>
