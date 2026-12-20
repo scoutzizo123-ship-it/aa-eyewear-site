@@ -25,9 +25,9 @@
       ar: 'سعر كل نظارة ' + PRICE + ' درهمًا.'
     },
     delivery: {
-      en: 'Delivery is free in Marrakech and ' + DELIVERY_OUTSIDE + ' DH everywhere else in Morocco. Cash on delivery is available.',
-      fr: 'La livraison est gratuite à Marrakech et à ' + DELIVERY_OUTSIDE + ' DH partout ailleurs au Maroc. Paiement à la livraison disponible.',
-      ar: 'التوصيل مجاني داخل مراكش و' + DELIVERY_OUTSIDE + ' درهمًا في باقي مدن المغرب. والدفع عند الاستلام متوفر.'
+      en: 'Delivery is free in Marrakech and ' + DELIVERY_OUTSIDE + ' DH everywhere else in Morocco, within 48 hours. Cash on delivery is available.',
+      fr: 'La livraison est gratuite à Marrakech et à ' + DELIVERY_OUTSIDE + ' DH partout ailleurs au Maroc, sous 48 heures. Paiement à la livraison disponible.',
+      ar: 'التوصيل مجاني داخل مراكش و' + DELIVERY_OUTSIDE + ' درهمًا في باقي مدن المغرب، خلال 48 ساعة. والدفع عند الاستلام متوفر.'
     },
     order: {
       en: 'Tap + on a frame to add it to your bag, choose your delivery (Marrakech or outside), then press "Order via WhatsApp". Your order is sent to us as a message.',
@@ -35,9 +35,29 @@
       ar: 'اضغط + على النظارة لإضافتها إلى الحقيبة، ثم اختر التوصيل (مراكش أو خارجها)، ثم اضغط "Order via WhatsApp". يصلنا طلبك كرسالة.'
     },
     payment: {
-      en: 'You can pay cash on delivery. For any other payment method, please ask us on WhatsApp.',
-      fr: 'Vous pouvez payer à la livraison. Pour un autre mode de paiement, écrivez-nous sur WhatsApp.',
-      ar: 'يمكنك الدفع عند الاستلام. لأي طريقة دفع أخرى اسألنا على واتساب.'
+      en: 'You can pay cash on delivery or by bank payment. Ask us on WhatsApp for the bank details.',
+      fr: 'Vous pouvez payer à la livraison ou par paiement bancaire. Demandez-nous les coordonnées bancaires sur WhatsApp.',
+      ar: 'يمكنك الدفع عند الاستلام أو عبر البنك. اطلب منا المعلومات البنكية على واتساب.'
+    },
+    deliverytime: {
+      en: 'Delivery takes 48 hours. It is free in Marrakech and ' + DELIVERY_OUTSIDE + ' DH elsewhere in Morocco.',
+      fr: 'La livraison prend 48 heures. Elle est gratuite à Marrakech et à ' + DELIVERY_OUTSIDE + ' DH ailleurs au Maroc.',
+      ar: 'مدة التوصيل 48 ساعة. وهو مجاني داخل مراكش و' + DELIVERY_OUTSIDE + ' درهمًا في باقي المغرب.'
+    },
+    returns: {
+      en: 'Yes, you can return the product if you do not like it. Message us on WhatsApp and we will arrange it.',
+      fr: 'Oui, vous pouvez retourner le produit s’il ne vous plaît pas. Écrivez-nous sur WhatsApp et nous nous en occupons.',
+      ar: 'نعم، يمكنك إرجاع المنتج إذا لم يعجبك. راسلنا على واتساب وسنتكفل بالأمر.'
+    },
+    hours: {
+      en: 'We reply 24 hours a day. Write to us on WhatsApp any time.',
+      fr: 'Nous répondons 24h/24. Écrivez-nous sur WhatsApp à tout moment.',
+      ar: 'نرد عليك 24 ساعة على 24. راسلنا على واتساب في أي وقت.'
+    },
+    prescription: {
+      en: 'Sorry, we do not sell prescription (medical) glasses.',
+      fr: 'Désolé, nous ne vendons pas de lunettes de vue (correctrices).',
+      ar: 'عذرًا، لا نبيع النظارات الطبية.'
     },
     products: {
       en: 'We have frames for men and for women. Use the Men / Women buttons (or the menu) to see them, and Black / Clear / Metal to narrow the choice.',
@@ -80,16 +100,21 @@
     { label: 'Delivery', intent: 'delivery' },
     { label: 'How to order', intent: 'order' },
     { label: 'Payment', intent: 'payment' },
+    { label: 'Returns', intent: 'returns' },
     { label: 'Contact', intent: 'contact' }
   ];
 
   // Keywords (already lower-case, no accents). The longest match wins.
   var INTENTS = [
-    { id: 'ask', words: ['return', 'exchange', 'refund', 'warranty', 'guarantee', 'prescription', 'lens power', 'opening', 'hours', 'stock', 'available', 'availability', 'how long', 'size', 'retour', 'echange', 'rembours', 'garantie', 'ordonnance', 'correction', 'horaire', 'ouvert', 'disponible', 'taille', 'delai', 'quand', 'mata', 'استرجاع', 'ارجاع', 'تبديل', 'تغيير', 'ضمان', 'وصفة', 'طبية', 'مقاس', 'متوفر', 'متوفرة', 'موجود', 'ساعات', 'مواعيد', 'مدة', 'كم يوم', 'متى', 'وقتاش'] },
+    { id: 'ask', words: ['warranty', 'guarantee', 'stock', 'available', 'availability', 'size', 'garantie', 'disponible', 'taille', 'wach kayn', 'ضمان', 'مقاس', 'متوفر', 'متوفرة', 'موجود'] },
+    { id: 'returns', bonus: 6, words: ['return', 'exchange', 'refund', 'retour', 'echange', 'rembours', 'استرجاع', 'ارجاع', 'ارجع', 'تبديل', 'تغيير'] },
+    { id: 'prescription', bonus: 6, words: ['prescription', 'lens power', 'medical', 'optical', 'ordonnance', 'correction', 'de vue', 'correctrice', 'وصفة', 'طبية', 'طبيه', 'نظر'] },
+    { id: 'hours', bonus: 4, words: ['opening', 'hours', 'open', 'available now', 'horaire', 'ouvert', 'ساعات', 'مواعيد', 'اوقات', 'وقت الرد', 'تردو', 'مفتوح', 'you reply', 'you respond', 'vous repondez', 'repondre', 'ترد'] },
+    { id: 'deliverytime', bonus: 6, words: ['how long', 'delivery time', 'how fast', 'arrive', 'when will', 'delai', 'quand', 'combien de temps', 'mata', 'كم يوم', 'متى', 'مدة', 'مدة التوصيل', 'وقتاش', 'مدت'] },
     { id: 'price', bonus: 4, words: ['price', 'cost', 'how much', 'prix', 'combien', 'taman', 'chhal', 'bchhal', 'tarif', 'سعر', 'اسعار', 'ثمن', 'بكم', 'بشحال', 'شحال', 'كم ثمن', 'كم سعر'] },
-    { id: 'delivery', bonus: 4, words: ['deliver', 'shipping', 'ship', 'livraison', 'livrer', 'expedition', 'tawsil', 'توصيل', 'التوصيل', 'شحن', 'وصل', 'ارسال'] },
-    { id: 'order', bonus: 4, words: ['how to order', 'order', 'buy', 'purchase', 'commande', 'commander', 'acheter', 'kifach nchri', 'طلب', 'اطلب', 'اطلبها', 'شراء', 'اشتري', 'نشري', 'كيفاش'] },
-    { id: 'payment', bonus: 4, words: ['payment', 'pay', 'cash', 'card', 'paiement', 'payer', 'especes', 'carte', 'cod', 'دفع', 'الدفع', 'ادفع', 'كاش', 'بطاقة', 'استلام'] },
+    { id: 'delivery', bonus: 4, words: ['deliver', 'shipping', 'ship', 'livraison', 'livrer', 'expedition', 'tawsil', 'توصيل', 'التوصيل', 'شحن', 'وصل', 'ارسال', 'how much is delivery', 'how much is shipping', 'how much for delivery', 'delivery price', 'delivery cost', 'shipping cost', 'shipping price', 'delivery fee', 'frais de livraison', 'prix de livraison', 'prix livraison', 'combien la livraison', 'combien pour la livraison', 'سعر التوصيل', 'ثمن التوصيل', 'بكم التوصيل'] },
+    { id: 'order', bonus: 4, words: ['how to order', 'order', 'buy', 'purchase', 'commande', 'commander', 'acheter', 'kifach nchri', 'طلب', 'اطلب', 'اطلبها', 'نطلب', 'شراء', 'اشتري', 'نشري', 'نشتري'] },
+    { id: 'payment', bonus: 4, words: ['payment', 'pay', 'cash', 'card', 'paiement', 'payer', 'especes', 'carte', 'cod', 'دفع', 'الدفع', 'ادفع', 'كاش', 'بطاقة', 'استلام', 'نخلص', 'خلاص', 'virement', 'nkhles'] },
     { id: 'products', words: ['product', 'frame', 'glasses', 'sunglasses', 'collection', 'model', 'men', 'women', 'man', 'woman', 'lunettes', 'monture', 'homme', 'femme', 'نظارات', 'نظارة', 'رجال', 'نساء', 'موديل', 'موديلات', 'كوليكشن', 'رجالي', 'نسائي'] },
     { id: 'contact', words: ['where', 'address', 'location', 'shop', 'store', 'contact', 'whatsapp', 'phone', 'number', 'instagram', 'adresse', 'localisation', 'telephone', 'numero', 'fin kayn', 'فين', 'اين', 'عنوان', 'موقع', 'رقم', 'تواصل', 'واتساب', 'واتس', 'انستغرام', 'انستا', 'هاتف'] },
     { id: 'thanks', words: ['thank', 'thanks', 'merci', 'shukran', 'شكرا', 'شكراً', 'بارك الله', 'مشكور'] },
@@ -167,7 +192,7 @@
 
   function reply(intentId, lang, question) {
     var answer = ANSWERS[intentId] || ANSWERS.fallback;
-    var needsWhatsapp = intentId === 'ask' || intentId === 'fallback' || intentId === 'payment' || intentId === 'contact';
+    var needsWhatsapp = ['ask', 'fallback', 'payment', 'contact', 'returns'].indexOf(intentId) !== -1;
     addMessage('bot', answer[lang], needsWhatsapp ? whatsappLink(intentId === 'ask' || intentId === 'fallback' ? question : '', lang) : null);
   }
 
