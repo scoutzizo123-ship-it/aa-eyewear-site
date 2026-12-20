@@ -77,7 +77,7 @@
   function visibleProducts() {
     return products
       .map((p, index) => ({ p, index }))
-      .filter(({ p }) => activeFilter === 'all' || p.tag === activeFilter);
+      .filter(({ p }) => activeFilter === 'all' || p.tag === activeFilter || p.gender === activeFilter);
   }
 
   function renderGrid() {
@@ -191,7 +191,8 @@
     });
     renderGrid();
     const shown = visibleProducts().length;
-    announce('filter-status', tag === 'all' ? `Showing all ${shown} frames.` : `Showing ${shown} ${tag} frames.`);
+    const label = tag === 'men' ? "men's" : tag === 'women' ? "women's" : tag;
+    announce('filter-status', tag === 'all' ? `Showing all ${shown} frames.` : `Showing ${shown} ${label} frames.`);
   }
 
   function addToBag(productIndex, trigger) {
@@ -230,6 +231,11 @@
     byId('shop').querySelector('.filters').addEventListener('click', event => {
       const button = event.target.closest('button[data-filter]');
       if (button) setFilter(button.dataset.filter);
+    });
+
+    // Menu links "Men" / "Women": filter the shop, then the link scrolls to it
+    document.querySelectorAll('a[data-filter-link]').forEach(link => {
+      link.addEventListener('click', () => setFilter(link.dataset.filterLink));
     });
 
     // "+" buttons in the product grid
